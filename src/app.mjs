@@ -37,7 +37,7 @@ $("hero-fonte").textContent =
 
 // --- KPIs do recorte -----------------------------------------------------------
 const kpis = $("kpis");
-kpis.replaceChildren(); // cartoes pre-renderizados no HTML (CLS); troca na mesma tarefa, sem pintura intermediaria
+kpis.replaceChildren(); // pre-render no HTML (CLS)
 for (const k of KPIS) {
   const card = el("article", "kpi");
   card.append(
@@ -67,9 +67,7 @@ for (const u of UF_RESUMO) {
   bloco.type = "button";
   bloco.dataset.tipo = tipoDaUf(u);
   bloco.dataset.uf = u.uf;
-  // Sem aria-label: o nome acessivel vem do texto visivel (regra
-  // label-content-name-mismatch do axe, auditoria 2026-12-19), com a
-  // acao em texto so para leitor de tela ao final do proprio conteudo.
+  // Nome acessivel = texto visivel (axe 2026-12-19).
   bloco.append(
     el("div", "uf-sigla", u.uf),
     el("div", "uf-nome", u.nome),

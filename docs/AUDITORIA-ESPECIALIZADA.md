@@ -33,3 +33,6 @@ e depois olhados com rubrica de sobreposição, corte, fora de card e
 overflow: nenhum defeito visual. Suíte completa: 69 testes verdes,
 incluindo a regressão nomeada `regressao-auditoria-2026-12-19.test.js`,
 que confere os KPIs do HTML contra os dados.
+
+O pré-render dos KPIs respeitou o orçamento de performance existente
+sem subir o teto (57.624 de 57.662 bytes), com enxugamento de marcação e comentários.
