@@ -37,6 +37,7 @@ $("hero-fonte").textContent =
 
 // --- KPIs do recorte -----------------------------------------------------------
 const kpis = $("kpis");
+kpis.replaceChildren(); // cartoes pre-renderizados no HTML (CLS); troca na mesma tarefa, sem pintura intermediaria
 for (const k of KPIS) {
   const card = el("article", "kpi");
   card.append(
@@ -66,11 +67,14 @@ for (const u of UF_RESUMO) {
   bloco.type = "button";
   bloco.dataset.tipo = tipoDaUf(u);
   bloco.dataset.uf = u.uf;
-  bloco.setAttribute("aria-label", `${u.nome} (${u.uf}): ${leituraDaUf(u)}. Filtrar por esta UF.`);
+  // Sem aria-label: o nome acessivel vem do texto visivel (regra
+  // label-content-name-mismatch do axe, auditoria 2026-12-19), com a
+  // acao em texto so para leitor de tela ao final do proprio conteudo.
   bloco.append(
     el("div", "uf-sigla", u.uf),
     el("div", "uf-nome", u.nome),
     el("div", "uf-leitura", leituraDaUf(u)),
+    el("span", "sr-only", ". Filtrar por esta UF."),
   );
   bloco.addEventListener("click", () => {
     $("filtro-uf").value = u.uf;

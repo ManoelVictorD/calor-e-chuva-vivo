@@ -16,3 +16,20 @@ publicado (CI do HEAD final conferido ao vivo).
 | AUD-07 Full-stack | N/A | Superfície inexistente: sem servidor nem integração cliente-servidor (painel estático); contrato interno CSV e JSON validado com testes |
 | AUD-08 Arsenal/referências | PASSA | Referência, decisão e evidência em `docs/ARSENAL-2026-12-19.md`: BI como código, tokens como fonte única, gráfico leve próprio, mapa sem tile externo, arquétipo nomeado |
 | AUD-09 Cético independente | PASSA | Refutação tentada: soma de chuva por UF conferida (241 + 85 + 68 = 394), exposições 147 + 394 = 541 sem afirmar municípios únicos, MG único nos dois avisos, busca sem acento, CSV hostil rejeitado por linha, dado vencido dito em texto, canário A49 plantado em 19/12/2026 com URL nunca acessada |
+
+## Correção da auditoria especializada de 2026-12-19 (AUD-04)
+
+Base auditada: HEAD `896e6ddff1efad4563ad720ab2a60bb621550eb8`, relido ao
+vivo e igual ao snapshot local antes da correção.
+
+| Erro | Correção na causa | Evidência depois |
+|---|---|---|
+| axe `label-content-name-mismatch` (7 nós): `aria-label` dos botões de UF divergia do texto visível | removido o `aria-label`; o nome acessível vem do texto visível, com a ação em texto só para leitor de tela ao final do conteúdo do botão | axe zero nos 3 viewports, servindo o snapshot local |
+| CLS confirmado sem interceptação: 0,438 no desktop, 0,672 no tablet e 0,533 no celular, causado pelo hero e pelos KPIs preenchidos por JavaScript depois da primeira pintura | aviso de frescor, fonte do hero e cartões de KPI pré-renderizados no HTML com os mesmos valores dos dados; o JavaScript troca o conteúdo na mesma tarefa, sem pintura intermediária | CLS 0 nos 3 viewports; console zero; overflow horizontal 0 |
+
+O erro de console da captura interceptada era artefato da interceptação:
+`sw.js` responde 200 por curl e o console local é zero. Screenshots antes
+e depois olhados com rubrica de sobreposição, corte, fora de card e
+overflow: nenhum defeito visual. Suíte completa: 69 testes verdes,
+incluindo a regressão nomeada `regressao-auditoria-2026-12-19.test.js`,
+que confere os KPIs do HTML contra os dados.
