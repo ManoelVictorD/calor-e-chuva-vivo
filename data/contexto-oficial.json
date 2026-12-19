@@ -1,0 +1,258 @@
+{
+  "frescor": {
+    "coletadoEm": "2026-12-19",
+    "validadeDias": 30,
+    "revisarAte": "2027-01-18"
+  },
+  "kpis": [
+    {
+      "id": "calor-147",
+      "rotulo": "Municípios em alerta vermelho de calor",
+      "valor": "147",
+      "detalhe": "Onda de calor de grande perigo em BA, PI, TO, GO e MG, prorrogada até 17/12/2026 às 23h59.",
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "id": "chuva-394",
+      "rotulo": "Municípios em alerta laranja de chuva",
+      "valor": "394",
+      "detalhe": "Chuvas intensas em MG (241), RJ (85) e ES (68), válidas até 17/12/2026 às 23h59.",
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "id": "exposições-541",
+      "rotulo": "Exposições somadas dos dois avisos",
+      "valor": "541",
+      "detalhe": "147 mais 394. E soma de exposições, não de municípios únicos: MG aparece nos dois avisos.",
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "id": "mg-duplo",
+      "rotulo": "Minas Gerais nos dois extremos",
+      "valor": "MG",
+      "detalhe": "O estado estava no alerta vermelho de calor e tinha 241 municípios no alerta laranja de chuva.",
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "id": "chuva-medida",
+      "rotulo": "Chuva prevista no aviso laranja",
+      "valor": "50 a 100 mm",
+      "detalhe": "Acumulado do dia, com 30 a 60 mm por hora nos momentos fortes e rajadas de 60 a 100 km/h.",
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    }
+  ],
+  "alertas": [
+    {
+      "id": "calor-vermelho",
+      "tipo": "calor",
+      "rotuloTipo": "Onda de calor",
+      "nivel": "vermelho",
+      "rotuloNivel": "Vermelho, grande perigo",
+      "totalMunicipios": 147,
+      "ufs": [
+        "BA",
+        "PI",
+        "TO",
+        "GO",
+        "MG"
+      ],
+      "medida": "Temperatura 5 °C acima da média por mais de cinco dias",
+      "risco": "Risco à saúde por calor extremo prolongado, sobretudo para idosos, crianças e quem trabalha ao ar livre.",
+      "validade": "17/12/2026 às 23h59",
+      "validadeISO": "2026-12-17",
+      "orientacao": [
+        "Beba água ao longo do dia, mesmo sem sede, e evite esforço físico nas horas mais quentes.",
+        "Procure sombra e ambiente ventilado; não deixe crianças, idosos ou animais em carro fechado.",
+        "Sinais de alerta no corpo: tontura, náusea, pele muito quente e confusão pedem aténdimento imédiato.",
+        "Em emergência, ligue 192 (SAMU) ou 193 (Bombeiros)."
+      ],
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "id": "chuva-laranja",
+      "tipo": "chuva",
+      "rotuloTipo": "Chuvas intensas",
+      "nivel": "laranja",
+      "rotuloNivel": "Laranja, perigo",
+      "totalMunicipios": 394,
+      "ufs": [
+        "MG",
+        "RJ",
+        "ES"
+      ],
+      "medida": "Chuva de 30 a 60 mm por hora ou 50 a 100 mm no dia, com rajadas de 60 a 100 km/h",
+      "risco": "Risco de alagamentos, queda de galhos, interrupção de energia e descargas elétricas.",
+      "validade": "17/12/2026 às 23h59",
+      "validadeISO": "2026-12-17",
+      "orientacao": [
+        "Não atravesse rua alagada, a pé ou de carro: 30 cm de água já arrastam uma pessoa.",
+        "Evite abrigo debaixo de árvores e perto de placas, postes e fios caidos durante rajadas.",
+        "Desligue aparelhos da tomada em tempestade com raios e afaste móveis de áreas que alagam.",
+        "Em emergência, ligue 199 (Defesa Civil) ou 193 (Bombeiros)."
+      ],
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    }
+  ],
+  "ufResumo": [
+    {
+      "uf": "TO",
+      "nome": "Tocantins",
+      "calor": true,
+      "calorMunicipios": null,
+      "chuva": false,
+      "chuvaMunicipios": null,
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "uf": "PI",
+      "nome": "Piauí",
+      "calor": true,
+      "calorMunicipios": null,
+      "chuva": false,
+      "chuvaMunicipios": null,
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "uf": "BA",
+      "nome": "Bahia",
+      "calor": true,
+      "calorMunicipios": null,
+      "chuva": false,
+      "chuvaMunicipios": null,
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "uf": "GO",
+      "nome": "Goiás",
+      "calor": true,
+      "calorMunicipios": null,
+      "chuva": false,
+      "chuvaMunicipios": null,
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "uf": "MG",
+      "nome": "Minas Gerais",
+      "calor": true,
+      "calorMunicipios": null,
+      "chuva": true,
+      "chuvaMunicipios": 241,
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "uf": "ES",
+      "nome": "Espírito Santo",
+      "calor": false,
+      "calorMunicipios": null,
+      "chuva": true,
+      "chuvaMunicipios": 68,
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "uf": "RJ",
+      "nome": "Rio de Janeiro",
+      "calor": false,
+      "calorMunicipios": null,
+      "chuva": true,
+      "chuvaMunicipios": 85,
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    }
+  ],
+  "municipiosNomeados": [
+    {
+      "nome": "Barreiras",
+      "uf": "BA",
+      "tipo": "calor",
+      "nivel": "vermelho",
+      "nota": "Município nomeado nas fontes do recorte de 17/12/2026.",
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "nome": "Abaíra",
+      "uf": "BA",
+      "tipo": "calor",
+      "nivel": "vermelho",
+      "nota": "Município nomeado nas fontes do recorte de 17/12/2026.",
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "nome": "Rio de Janeiro",
+      "uf": "RJ",
+      "tipo": "chuva",
+      "nivel": "laranja",
+      "nota": "Município nomeado nas fontes do recorte de 17/12/2026.",
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "nome": "Petrópolis",
+      "uf": "RJ",
+      "tipo": "chuva",
+      "nivel": "laranja",
+      "nota": "Município nomeado nas fontes do recorte de 17/12/2026.",
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "nome": "Macaé",
+      "uf": "RJ",
+      "tipo": "chuva",
+      "nivel": "laranja",
+      "nota": "Município nomeado nas fontes do recorte de 17/12/2026.",
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "nome": "Campos dos Goytacazes",
+      "uf": "RJ",
+      "tipo": "chuva",
+      "nivel": "laranja",
+      "nota": "Município nomeado nas fontes do recorte de 17/12/2026.",
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "nome": "Vitória",
+      "uf": "ES",
+      "tipo": "chuva",
+      "nivel": "laranja",
+      "nota": "Município nomeado nas fontes do recorte de 17/12/2026.",
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "nome": "Governador Valadares",
+      "uf": "MG",
+      "tipo": "chuva",
+      "nivel": "laranja",
+      "nota": "Município nomeado nas fontes do recorte de 17/12/2026.",
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    },
+    {
+      "nome": "Ipatinga",
+      "uf": "MG",
+      "tipo": "chuva",
+      "nivel": "laranja",
+      "nota": "Município nomeado nas fontes do recorte de 17/12/2026.",
+      "fonte": "INMET, avisos de onda de calor e chuvas intensas de 17/12/2026",
+      "dataFonte": "17/12/2026"
+    }
+  ]
+}

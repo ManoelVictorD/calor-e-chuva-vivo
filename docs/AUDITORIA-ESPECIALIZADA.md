@@ -1,0 +1,18 @@
+# Auditoria especializada: AUD-01 a AUD-09 (baseline A98 a A106)
+
+Nascimento em 19/12/2026 (lote GitHub 19/12, BI & Dashboards, aprovado
+em 18/12/2026). Auditor que reprova corrige e re-verifica na mesma
+passada; evidência abaixo é do nascimento, antes da declaração de
+publicado (CI do HEAD final conferido ao vivo).
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Identidade termômetro e pluviômetro sobre areia clara, split quente/frio, KPI como manchetes, mapa esquemático por UF e contagens com valor fora da barra. Diferenciação estrutural dos dashboards anteriores; tokens em `docs/DESIGN.md` |
+| AUD-02 Layout visual | PASSA | Screenshots desktop 1440×900, tablet 768×1024 e celular 390×844 olhados (baselines versionadas e tela de explorar): zero sobreposição, zero corte, zero overflow horizontal |
+| AUD-03 UX/navegação | PASSA | Percurso KPI, mapa por UF, filtros e busca, detalhe com orientação, contagens, CSV local e checklist exercitado no console-check; estados carregando, vazio com próxima ação e erro testados |
+| AUD-04 Acessibilidade/performance | PASSA | Axe-core real no Chromium 0 violações critical/serious nos 3 viewports; cor nunca é o único sinal; orçamento de performance medido e ratchet; foco visível, alvos de pelo menos 44px, movimento reduzido |
+| AUD-05 Front-end | PASSA | Console zero no carregamento e na interação, zero innerHTML travado em teste, suíte verde com coverage threshold, maior arquivo de UI abaixo de 500 linhas, dados extremos validados |
+| AUD-06 Back-end/dados | PASSA | Recorte INMET 17/12/2026 com fonte e data e validade de 30 dias, recorte declarado sem nome inventado, pipeline CSV com rejeição nomeada e teto de 1 MB, nenhum dado sai do navegador (CSP connect-src 'none'), fuzz verde |
+| AUD-07 Full-stack | N/A | Superfície inexistente: sem servidor nem integração cliente-servidor (painel estático); contrato interno CSV e JSON validado com testes |
+| AUD-08 Arsenal/referências | PASSA | Referência, decisão e evidência em `docs/ARSENAL-2026-12-19.md`: BI como código, tokens como fonte única, gráfico leve próprio, mapa sem tile externo, arquétipo nomeado |
+| AUD-09 Cético independente | PASSA | Refutação tentada: soma de chuva por UF conferida (241 + 85 + 68 = 394), exposições 147 + 394 = 541 sem afirmar municípios únicos, MG único nos dois avisos, busca sem acento, CSV hostil rejeitado por linha, dado vencido dito em texto, canário A49 plantado em 19/12/2026 com URL nunca acessada |

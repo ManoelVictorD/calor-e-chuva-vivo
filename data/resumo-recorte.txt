@@ -1,0 +1,13 @@
+CALOR E CHUVA VIVO: recorte dos avisos do INMET de 17/12/2026
+Calor vermelho: 147 municípios (BA, PI, TO, GO, MG). Chuva laranja: 394 municípios (MG 241, RJ 85, ES 68).
+Municípios nomeados no recorte exibidos: 9 de 9.
+Abaíra/BA: calor vermelho
+Barreiras/BA: calor vermelho
+Vitória/ES: chuva laranja
+Governador Valadares/MG: chuva laranja
+Ipatinga/MG: chuva laranja
+Campos dos Goytacazes/RJ: chuva laranja
+Macaé/RJ: chuva laranja
+Petrópolis/RJ: chuva laranja
+Rio de Janeiro/RJ: chuva laranja
+Recorte histórico e declarado de 17/12/2026: os dois avisos encerraram às 23h59 daquele dia e este painel não é tempo real. Não decida nada de segurança por ele. Para o aviso vigente, consulte o INMET; em emergência, Defesa Civil 199, Bombeiros 193 e SAMU 192.

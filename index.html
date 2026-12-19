@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calor e Chuva Vivo: os dois alertas do INMET de 17/12/2026 num mapa só</title>
+<meta name="description" content="Painel do recorte de 17/12/2026: alerta vermelho de onda de calor em 147 municípios e alerta laranja de chuvas intensas em 394, com mapa por UF, filtros, busca, orientação prática e fonte e data em cada número. Recorte declarado, sem fingir tempo real.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23c0391f'/%3E%3Crect x='16' width='16' height='32' fill='%2314648c'/%3E%3Ccircle cx='8' cy='23' r='4' fill='%23fff8ee'/%3E%3Cpath d='M24 6c3 5 3 8 0 10-3-2-3-5 0-10z' fill='%23fff8ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:title" content="Calor e Chuva Vivo">
+<meta property="og:description" content="147 municípios em calor vermelho e 394 em chuva laranja ao mesmo tempo em 17/12/2026: mapa por UF, filtros e orientação, com fonte e data.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fff8ee">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<a class="pular" href="#explorar">Pular para explorar os alertas</a>
+
+<header class="hero">
+  <div class="hero-texto">
+    <p class="hero-selo">Avisos do INMET · recorte de 17/12/2026</p>
+    <h1>Calor <span class="quente-txt">e</span> Chuva <span class="frio-txt">Vivo</span></h1>
+    <p class="hero-sub">No mesmo dia, o Brasil teve <strong>147 municípios em alerta vermelho
+    de onda de calor</strong> e <strong>394 em alerta laranja de chuvas intensas</strong>.
+    Sem mapa único, ninguém via os dois extremos juntos. Aqui eles estão lado a lado,
+    com fonte e data em cada número.</p>
+    <p class="frescor" id="frescor-aviso" role="status"></p>
+    <p class="hero-fonte" id="hero-fonte"></p>
+  </div>
+  <div class="instrumentos" role="img" aria-label="Termômetro marcando calor vermelho de um lado e pluviômetro cheio de chuva do outro: os dois extremos de 17 de dezembro de 2026">
+    <div class="instrumento quente" aria-hidden="true">
+      <span class="termo-tubo"><span class="termo-coluna"></span></span>
+      <span class="termo-bulbo"></span>
+      <span class="instrumento-rotulo">calor vermelho<br>147 municípios</span>
+    </div>
+    <div class="instrumento frio" aria-hidden="true">
+      <span class="pluvio-copo"><span class="pluvio-agua"></span></span>
+      <span class="instrumento-rotulo">chuva laranja<br>394 municípios</span>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="secao" aria-label="Números do recorte">
+    <div id="kpis" class="kpis"></div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-mapa">
+    <h2 id="titulo-mapa">Mapa esquemático por UF, sem tile externo</h2>
+    <p class="secao-intro">Grade própria na posição aproximada de cada estado. Toque numa UF
+    para filtrar e ver o detalhe. A cor nunca vem sozinha: o tipo de alerta está escrito
+    em cada bloco.</p>
+    <div id="mapa-uf" class="mapa-uf"></div>
+    <p class="mapa-nota">Minas Gerais é o único estado nos dois avisos: calor vermelho e
+    241 municípios em chuva laranja.</p>
+  </section>
+
+  <section class="secao" id="explorar" aria-labelledby="titulo-explorar">
+    <h2 id="titulo-explorar">Explorar municípios nomeados no recorte</h2>
+    <p class="secao-intro">O recorte lista os municípios <strong>nomeados nas fontes de
+    17/12/2026</strong> e os agregados por UF. A lista completa dos 541 não estava nas
+    fontes consultadas, então nenhum nome foi inventado. Filtre por tipo, nível e UF,
+    ou busque pelo nome.</p>
+    <form id="form-filtros" novalidate>
+      <div class="campos">
+        <label>Tipo de alerta
+          <select id="filtro-tipo" name="tipo">
+            <option value="todos">Calor e chuva</option>
+            <option value="calor">Onda de calor</option>
+            <option value="chuva">Chuvas intensas</option>
+          </select>
+        </label>
+        <label>Nível
+          <select id="filtro-nivel" name="nivel">
+            <option value="todos">Vermelho e laranja</option>
+            <option value="vermelho">Vermelho, grande perigo</option>
+            <option value="laranja">Laranja, perigo</option>
+          </select>
+        </label>
+        <label>UF
+          <select id="filtro-uf" name="uf">
+            <option value="todos">Todas as UFs do recorte</option>
+          </select>
+        </label>
+        <label>Buscar município
+          <input id="busca" name="busca" type="search" autocomplete="off"
+            placeholder="Ex.: Ipatinga, Barreiras, Vitória">
+        </label>
+      </div>
+      <p id="filtro-erro" class="erro" role="alert" hidden></p>
+    </form>
+    <div id="resultado" aria-live="polite" aria-busy="true">
+      <div class="estado-carregando" data-estado="carregando" role="status">
+        <div class="skeleton skeleton-linha" aria-hidden="true"></div>
+        <p>Carregando os municípios do recorte…</p>
+      </div>
+    </div>
+    <div class="tabela-rolavel" tabindex="0" role="region" aria-label="Tabela rolável: municípios nomeados no recorte">
+      <table id="tabela-municipios">
+        <thead><tr>
+          <th scope="col">Município</th><th scope="col">UF</th><th scope="col">Alerta</th>
+          <th scope="col">Nível</th><th scope="col">Detalhe</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="acoes">
+      <button type="button" id="btn-copiar">Copiar resumo do filtro</button>
+      <button type="button" id="btn-csv">Baixar CSV do filtro</button>
+      <span id="acao-status" class="acao-status" aria-live="polite"></span>
+    </div>
+    <article id="detalhe" class="detalhe" aria-live="polite"></article>
+    <p class="aviso" id="aviso"></p>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-contagens">
+    <h2 id="titulo-contagens">Contagens por UF</h2>
+    <p class="secao-intro">Chuva com contagem por UF nas fontes do recorte: MG 241, RJ 85
+    e ES 68, somando os 394. O calor não teve contagem por UF publicada nas fontes
+    consultadas, então aparece como presença no aviso, sem número inventado.</p>
+    <div id="contagens" class="contagens"></div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-lista">
+    <h2 id="titulo-lista">Sua lista de municípios (CSV local)</h2>
+    <p class="secao-intro">Cole ou importe um CSV <code>municipio;uf</code> e cruze com o
+    recorte por UF. O arquivo é lido só no seu navegador, nada é enviado. O cruzamento é
+    por UF: ele não afirma que o município específico estava na lista completa do aviso.</p>
+    <label class="rotulo-bloco" for="csv-texto">Municípios em CSV</label>
+    <textarea id="csv-texto" rows="5" spellcheck="false" placeholder="municipio;uf&#10;Ipatinga;MG&#10;Barreiras;BA&#10;São Paulo;SP"></textarea>
+    <div class="acoes">
+      <button type="button" id="btn-importar">Cruzar com o recorte</button>
+      <label class="botao-arquivo">Importar arquivo CSV
+        <input id="csv-arquivo" type="file" accept=".csv,text/csv" hidden>
+      </label>
+      <span id="csv-status" class="acao-status" aria-live="polite"></span>
+    </div>
+    <div class="tabela-rolavel" tabindex="0" role="region" aria-label="Tabela rolável: sua lista cruzada com o recorte">
+      <table id="tabela-importados">
+        <thead><tr>
+          <th scope="col">Município</th><th scope="col">UF</th><th scope="col">Leitura no recorte</th>
+        </tr></thead>
+        <tbody><tr><td colspan="3" class="vazio" data-estado="vazio">Nenhuma lista cruzada ainda. Cole um CSV ou importe o arquivo para cruzar com o recorte.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-checklist">
+    <h2 id="titulo-checklist">Quando os dois extremos chegam juntos: confira</h2>
+    <ul id="checklist" class="checklist"></ul>
+  </section>
+</main>
+
+<footer>
+  <p id="fontes"></p>
+  <p>Calor e Chuva Vivo: painel aberto e gratuito. Código e dados em
+  <a href="https://github.com/ManoelVictorD/calor-e-chuva-vivo">github.com/ManoelVictorD/calor-e-chuva-vivo</a>.</p>
+</footer>
+
+<script type="module" src="src/app.mjs"></script>
+<script src="sw-register.js" defer></script>
+</body>
+</html>
