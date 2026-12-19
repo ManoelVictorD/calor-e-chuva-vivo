@@ -33,7 +33,7 @@ jobs:
       - name: Instalar e preparar
         run: |
           npm ci --ignore-scripts
-      - name: Mutação (A83): Stryker com break
+      - name: "Mutação (A83): Stryker com break"
         run: npx stryker run
       - name: Frescor dos dados (validade declarada reprova vencido)
         run: node --test tests/frescor.test.js
