@@ -164,7 +164,6 @@ for (const id of ["filtro-tipo", "filtro-nivel", "filtro-uf", "busca"]) {
   $(id).addEventListener("input", renderizarFiltro);
   $(id).addEventListener("change", renderizarFiltro);
 }
-$("form-filtros").addEventListener("submit", (evento) => evento.preventDefault());
 renderizarFiltro();
 $("resultado").setAttribute("aria-busy", "false");
 

@@ -93,3 +93,8 @@ test("identidade própria: split quente/frio nos tokens, sem Armadaine", () => {
   assert.ok(!css.toLowerCase().includes("armadaine"));
   assert.ok(!css.includes("#0a1628") && !css.includes("#00d4b8"));
 });
+
+test("sem form GET: spider não gera atributo controlável (ZAP 10031)", () => {
+  const html = ler("index.html");
+  assert.ok(!/<form[\s>]/.test(html), "filtros são div, não form submetível");
+});
