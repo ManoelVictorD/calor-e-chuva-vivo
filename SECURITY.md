@@ -18,7 +18,7 @@ Use o **Private Vulnerability Reporting** do GitHub deste repositório (aba Secu
 
 ## Canário A49
 
-- **Canary token (A49) plantado em 19/12/2026:** https://canarytokens.com/tags/traffic/gfb2n6sd8nvmg3kwymrxfihv3/submit.aspx -
+- **Canary token (A49) plantado em 19/12/2026:** https://gfb2n6sd8nvmg3kwymrxfihv3.canarytokens.com/ -
   tripwire de detecção (web bug); se alguém acessar, o alerta chega
   ao e-mail do mantenedor. Nunca acessada por nós; a trava
   `canary-trava` confere a presença sem acessar a URL.

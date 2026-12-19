@@ -5,7 +5,7 @@ back-end, sem conta, sem coleta. Superfícies: página publicada,
 repositório e CI, CSV importado pelo usuário e servidor local de
 desenvolvimento (`scripts/serve.mjs`).
 
-- **Canary token (A49) plantado em 19/12/2026:** https://canarytokens.com/tags/traffic/gfb2n6sd8nvmg3kwymrxfihv3/submit.aspx
+- **Canary token (A49) plantado em 19/12/2026:** https://gfb2n6sd8nvmg3kwymrxfihv3.canarytokens.com/
   Tripwire de detecção (web bug): se alguém acessar, o alerta chega ao
   e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava`
   confere a presença sem acessar a URL.
