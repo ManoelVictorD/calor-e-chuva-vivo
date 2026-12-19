@@ -7,7 +7,7 @@ ou conveniência. Enumeração completa das camadas da matriz vigente.
 
 | Camada | Estado | Evidência / justificativa |
 |---|---|---|
-| Unidade | ✅ | 66 testes do runner (`npm test`): analytics, pipeline, fuzz, frescor, segurança, serve, estados, regressão de nascimento |
+| Unidade | ✅ | 67 testes do runner (`npm test`): analytics, pipeline, fuzz, frescor, segurança, serve, estados, regressão de nascimento |
 | Componente | GAP nomeado | sem teste de componente isolado da UI: dono: mantenedor |
 | Integração | ✅ | pipeline CSV completo (`tests/pipeline.test.js`) + ingest/export |
 | Contrato/API | N/A | sem API/back-end; contrato é o CSV de importação, testado no pipeline |
