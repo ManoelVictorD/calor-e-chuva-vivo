@@ -1,5 +1,7 @@
 # Calor e Chuva Vivo
 
+![Tela inicial em desktop, baseline visual versionada](tests/visual-baselines/desktop.png)
+
 Painel imersivo dos **dois alertas do INMET de 17/12/2026** num mapa só:
 **calor vermelho em 147 municípios** e **chuva laranja em 394** ao mesmo
 tempo.
