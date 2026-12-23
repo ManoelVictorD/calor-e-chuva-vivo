@@ -3,3 +3,41 @@
 .skip-link:focus{left:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @supports(padding:env(safe-area-inset-top)){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
+
+/* Cores forcadas (ESP-16): aviso de calor e de chuva, frescor e erro nao dependem so da cor do ponto, da barra ou do selo; cada estado ganha borda, padrao e peso, e o rotulo textual ja exibido segue visivel. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, input[type="button"], input[type="submit"] {
+    background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled, input:disabled, select:disabled {
+    color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link, .pular { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  ::selection { background: Highlight; color: HighlightText; }
+  .hero, .kpi, .uf-bloco, .instrumento, .detalhe { background: Canvas;
+    color: CanvasText; border: 1px solid CanvasText; box-shadow: none; }
+  .hero-selo, .frescor, .acao-status { border: 1px solid CanvasText; }
+  .aviso { border: 2px solid Highlight; font-weight: bold; }
+  .erro { border: 2px solid Highlight; font-weight: bold;
+    text-decoration: underline; }
+  .estado-vazio, .vazio { border: 1px dashed CanvasText; }
+  .estado-carregando, .skeleton { border: 1px dashed GrayText; }
+  .contagem-ponto, .termo-bulbo { background: CanvasText;
+    border: 1px solid CanvasText; }
+  .contagem-trilho, .termo-tubo, .pluvio-copo { background: Canvas;
+    border: 1px solid CanvasText; }
+  .contagem-barra, .pluvio-agua { background: Highlight; }
+  .quente, .frio { font-weight: bold; text-decoration: underline; }
+  .btn-detalhe, .botao-arquivo { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; }
+  .checklist .feito, .checklist li:has(input:checked) {
+    font-weight: bold; text-decoration: line-through; }
+  th, td { border: 1px solid CanvasText; }
+}
