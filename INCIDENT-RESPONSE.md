@@ -28,19 +28,40 @@ Registrar linha do tempo, causa raiz e controle novo (baseline/checklist/CI) na 
 
 ## Comando de incidente (ESP-10, 2026-12-25)
 
-Referencia: Google SRE Workbook, gestao de incidente com papeis nomeados.
-Cenario deste projeto: numero oficial do recorte INMET errado no painel, site adulterado ou recorte historico lido como aviso vigente.
+Este painel versiona um recorte fechado: os alertas do INMET de
+17/12/2026, com calor vermelho em 147 municípios e chuva laranja em 394
+ao mesmo tempo. Ele não é aviso em tempo real, e o incidente mais grave
+é justamente alguém ler o recorte histórico como alerta vigente, ou um
+total oficial aparecer trocado no mapa. Não há conta, servidor nem
+coleta: a lista de municípios do visitante fica no navegador dele, com
+`connect-src 'none'` na política de conteúdo. Os papéis nomeados vêm do
+Google SRE Workbook.
 
-- **Comandante do incidente:** Manoel Victor Duarte, mantenedor. Decide
-  conter, reverter ou despublicar, e declara o fim do incidente. Se ele
-  estiver indisponivel, ninguem publica correcao em nome do projeto: o
-  estado seguro e conter e aguardar, nunca improvisar publicacao.
-- **Operacoes:** quem executa a contencao e a correcao, hoje o proprio
-  mantenedor com apoio da Poti. Registra cada acao com horario e HEAD.
-- **Comunicacao:** quem avisa quem reportou e, se houver dado de terceiro
-  envolvido, prepara a comunicacao devida. Hoje o mantenedor, pelo canal
-  do `SECURITY.md`, sem prometer prazo que nao possa cumprir.
-- **Documento vivo do estado:** uma unica nota do incidente com sintoma,
-  alcance, decisoes, horarios e HEAD afetado e corrigido, atualizada a
-  cada mudanca de estado ate o encerramento. Sem documento vivo, o
-  incidente nao esta sob comando.
+Declaração. O incidente abre se os totais de 147 e 394, ou os agregados
+por UF, divergirem da fonte e da data exibidas; se o workflow de
+disponibilidade ou o de frescor acusar página quebrada ou dado vencido
+sem aviso; se a página publicada divergir do repositório; ou se chegar
+relato pelo Private Vulnerability Reporting do GitHub ou pelo contato
+em `.well-known/security.txt`. Um município a mais ou a menos no
+cruzamento do CSV já basta para investigar como incidente de dado.
+
+Papéis. Comandante do incidente: Manoel Victor Duarte, que decide entre
+corrigir o dado, reverter a publicação ou retirar o painel do ar.
+Operações: o mantenedor com apoio da Pôti, conferindo arquivo de dados,
+filtros, busca e o service worker que pode segurar versão antiga no
+aparelho do visitante. Comunicação: o mantenedor, com confirmação em
+até sete dias a quem relatou e, havendo erro público de número, nota de
+correção visível com fonte, data do recorte e orientação para consultar
+o INMET e a Defesa Civil pelo alerta vigente, nunca este painel.
+
+Contenção e reversão. Congela-se a publicação, corrige-se o dado na
+origem com a fonte ao lado, invalida-se o cache do service worker e
+republica-se do commit íntegro. A prova de volta é reler o painel ao
+vivo como visitante: totais, agregados por UF, busca de município e o
+aviso de recorte histórico aparecendo antes de qualquer número. Página
+adulterada volta ao último estado íntegro conhecido do Pages.
+
+Documento vivo do estado: nota única com o número errado e o certo, a
+fonte consultada, horários, HEAD afetado e corrigido, decisão do
+comandante e a leitura ao vivo de conferência, atualizada a cada
+mudança até o encerramento.
