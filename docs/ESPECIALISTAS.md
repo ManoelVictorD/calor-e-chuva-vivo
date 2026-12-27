@@ -91,3 +91,17 @@ superficie inexistente nomeada, nunca por improbabilidade.
 | CSP da pagina (`index.html`) | `default-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'` | painel nao chama rede |
 | Limites do CSV (`src/pipeline.mjs`) | teto de bytes e de linhas do CSV de municipios, nome validado contra caracteres de injecao | entrada da pessoa tratada como hostil |
 | Frescor do recorte | recorte INMET versionado com data e validade declaradas em `src/data.mjs` | dado vencido nao finge tempo real |
+
+## ESP-15 a ESP-21 em 2026-12-27
+
+Passada das sete praticas no mapa que junta os alertas de calor e de
+chuva do INMET. Nao ha imagem de conteudo na pagina, o mapa e desenho
+vetorial, logo srcset nao se aplica (ESP-15 N/A). O titulo cita os dois
+alertas e a data do caso (ESP-16). O registro do service worker, que
+engolia a falha em silencio, agora explica que o mapa abre igual sem
+ele (ESP-17). Nasceu o .env.example com o navegador das capturas e a
+marca de CI (ESP-18). A revisao de dependencias do pull request foi
+conferida no workflow e barra severidade alta (ESP-19). O SLO passou a
+dizer quando a issue horaria chama uma pessoa: alerta vencido exibido
+como vigente (ESP-20). Os dados sao oficiais e cruzados por regra, sem
+treino de modelo (ESP-21 N/A).
