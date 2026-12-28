@@ -21,13 +21,14 @@
   --raio: 16px;
   --fonte-display: Georgia, "Times New Roman", serif;
   --fonte: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --alvo-toque: 44px;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--fundo); color: var(--tinta);
   font-family: var(--fonte); line-height: 1.55; font-size: 17px;
 }
-.skip-link { min-height: 44px; display: inline-flex; align-items: center; }
+.skip-link { min-height: var(--alvo-toque); display: inline-flex; align-items: center; }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible { outline: 3px solid var(--chuva); outline-offset: 2px; }
 
