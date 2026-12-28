@@ -18,7 +18,7 @@
   input[type="checkbox"], input[type="radio"], input[type="range"] {
     accent-color: Highlight; }
   :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
-  .skip-link, .pular { background: Canvas; color: LinkText;
+  .skip-link { background: Canvas; color: LinkText;
     border: 1px solid CanvasText; }
   ::selection { background: Highlight; color: HighlightText; }
   .hero, .kpi, .uf-bloco, .instrumento, .detalhe { background: Canvas;

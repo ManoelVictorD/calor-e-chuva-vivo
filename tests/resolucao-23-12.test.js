@@ -193,7 +193,7 @@ test("Exploratorio: combinacoes de filtro mantem invariantes", () => {
 
 test("Usabilidade: rotulos, pular para conteudo, aria-live e erro", () => {
   const html = ler("index.html");
-  assert.match(html, /class="pular" href="#explorar"/);
+  assert.match(html, /class="skip-link" href="#conteudo"/);
   assert.match(html, /id="explorar"/);
   assert.match(html, /<label class="rotulo-bloco" for="csv-texto">/);
   assert.match(html, /id="csv-texto"/);

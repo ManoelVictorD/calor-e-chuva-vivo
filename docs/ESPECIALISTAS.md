@@ -105,3 +105,7 @@ conferida no workflow e barra severidade alta (ESP-19). O SLO passou a
 dizer quando a issue horaria chama uma pessoa: alerta vencido exibido
 como vigente (ESP-20). Os dados sao oficiais e cruzados por regra, sem
 treino de modelo (ESP-21 N/A).
+
+## Correção semanal de 28/12/2026: skip-link único
+
+A varredura profunda semanal dos especialistas de 28/12/2026 achou dois links de pular sobrepostos no mesmo ponto nas dez larguras capturadas. Ficou um só, para o conteúdo principal, com foco visível ao tabular e altura mínima de 44 px. O destino secundário segue alcançável pela navegação e pela rolagem da página, sem segundo link escondido competindo pelo mesmo ponto. Identidade, layout e o restante da página foram preservados.
